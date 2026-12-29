@@ -1,19 +1,11 @@
-# mzallaghi4.github.io
+# Mehdi Zallaghi
 
-Personal academic website built with [Quarto](https://quarto.org/) and deployed to GitHub Pages.
+My Personal academic website built wit
 
 ## Local Preview & Build
 
-```bash
-# Install PyYAML for the publications page
-pip install pyyaml
 
-# Start a live-reloading local preview server
-quarto preview
 
-# Build the full site (runs scripts/bib_to_yml.py and renders cv.pdf via Typst)
-quarto render
-```
 
 ## Updating Content
 
