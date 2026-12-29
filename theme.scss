@@ -1,0 +1,98 @@
+/*-- scss:defaults --*/
+$font-size-root: 16px;
+$line-height-base: 1.65;
+
+/*-- scss:rules --*/
+main.content {
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.quick-links .btn {
+  border-radius: 6px;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.85rem;
+}
+
+.pub-entry {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.pub-entry:last-child {
+  border-bottom: none;
+}
+
+.pub-title {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 0.2rem;
+}
+
+.pub-authors {
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+}
+
+.pub-venue {
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--bs-secondary-color);
+  margin-bottom: 0.45rem;
+}
+
+.pub-links a {
+  display: inline-block;
+  margin-right: 0.5rem;
+  font-size: 0.82rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--bs-primary);
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.pub-links a:hover {
+  background-color: var(--bs-primary);
+  color: #fff;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.project-card {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tech-badge {
+  display: inline-block;
+  font-family: var(--bs-font-monospace);
+  font-size: 0.78rem;
+  padding: 0.15rem 0.45rem;
+  margin: 0.15rem 0.25rem 0.15rem 0;
+  border-radius: 4px;
+  background-color: var(--bs-tertiary-bg);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  margin-top: 1.5rem;
+}

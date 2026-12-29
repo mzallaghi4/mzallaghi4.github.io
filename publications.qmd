@@ -1,0 +1,41 @@
+---
+title: "Publications"
+subtitle: "Generated automatically from references.bib. Full list available on Google Scholar."
+---
+
+For citation metrics and the most up-to-date record, see my [Google Scholar profile](https://scholar.google.com/citations?hl=en&user=xXjexJkAAAAJ&view_op=list_works&sortby=pubdate).
+
+```{python}
+#| echo: false
+#| output: asis
+import yaml
+from pathlib import Path
+
+pub_file = Path("publications.yml")
+if not pub_file.exists():
+    print("No `publications.yml` found. Run `python3 scripts/bib_to_yml.py` first.")
+else:
+    data = yaml.safe_load(pub_file.read_text(encoding="utf-8")) or []
+    for group in data:
+        print(f"## {group['year']}\n")
+        for item in group.get("items", []):
+            links = []
+            if "pdf" in item:
+                links.append(f'<a href="{item["pdf"]}" target="_blank">PDF</a>')
+            if "doi" in item:
+                doi_url = item["doi"] if item["doi"].startswith("http") else f"https://doi.org/{item['doi']}"
+                links.append(f'<a href="{doi_url}" target="_blank">DOI</a>')
+            if "url" in item:
+                links.append(f'<a href="{item["url"]}" target="_blank">arXiv / Link</a>')
+            if "code" in item:
+                links.append(f'<a href="{item["code"]}" target="_blank">Code</a>')
+            links_html = f'<div class="pub-links">{"".join(links)}</div>' if links else ""
+            print(f"""
+<div class="pub-entry">
+  <div class="pub-title">{item.get('title', '')}</div>
+  <div class="pub-authors">{item.get('author', '')}</div>
+  <div class="pub-venue">{item.get('venue', '')}, {group['year']}</div>
+  {links_html}
+</div>
+""")
+```

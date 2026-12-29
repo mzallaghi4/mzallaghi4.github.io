@@ -1,0 +1,21 @@
+---
+title: "Teaching"
+subtitle: "Courses, teaching assistantships, and open lecture materials."
+---
+
+## Teaching Philosophy
+
+I aim to connect mathematical rigor with computational intuition. Every theoretical concept—whether a convergence proof in optimization or a no-arbitrage condition in finance—should be paired with a reproducible numerical experiment so students can verify behavior, stress-test assumptions, and build lasting intuition.
+
+## Courses & Teaching Assistantships
+
+* **[PLACEHOLDER: Course Name — e.g., Numerical Optimization]** — *Tarbiat Modares University* (Graduate TA, Year)
+  * Covered convex analysis, gradient/proximal methods, and quasi-Newton algorithms with Python lab sessions.
+  * [Syllabus (PDF)](assets/syllabi/placeholder.pdf) · [Lecture Notes](https://github.com/mzallaghi4)
+
+* **[PLACEHOLDER: Course Name — e.g., Stochastic Calculus for Finance]** — *Institution* (Instructor / TA, Year)
+  * Covered Brownian motion, Itô’s lemma, martingales, and Black–Scholes PDE pricing.
+  * [Syllabus (PDF)](assets/syllabi/placeholder.pdf)
+
+* **[PLACEHOLDER: Course Name — e.g., Deep Learning & Scientific Computing]** — *Institution* (Guest Lecturer / TA, Year)
+  * Covered automatic differentiation, neural ODEs, and physics-informed neural networks.

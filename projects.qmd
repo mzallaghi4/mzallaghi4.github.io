@@ -1,0 +1,67 @@
+---
+title: "Projects"
+subtitle: "Open-source software and computational experiments in Optimization, AI, and Quantitative Finance."
+---
+
+<div class="project-grid">
+
+<div class="project-card">
+<div>
+### Deep Hedging under Frictions
+End-to-end neural stochastic control framework for optimal hedging of exotic derivatives with proportional and quadratic transaction costs.
+<p>
+  <span class="tech-badge">PyTorch</span>
+  <span class="tech-badge">Stochastic Control</span>
+  <span class="tech-badge">CUDA</span>
+</p>
+</div>
+<div>
+[Repository](https://github.com/mzallaghi4) · [PLACEHOLDER: Demo / Paper]
+</div>
+</div>
+
+<div class="project-card">
+<div>
+### PINN Free-Boundary Solver
+Mesh-free PyTorch solver for high-dimensional American option pricing and variational inequalities using penalty-based physics-informed neural networks.
+<p>
+  <span class="tech-badge">Python</span>
+  <span class="tech-badge">PyTorch</span>
+  <span class="tech-badge">PDEs</span>
+</p>
+</div>
+<div>
+[Repository](https://github.com/mzallaghi4) · [PLACEHOLDER: Docs]
+</div>
+</div>
+
+<div class="project-card">
+<div>
+### Large-Scale Optimization Suite
+Clean implementations and benchmarks of first-order, proximal, and variance-reduced stochastic optimization algorithms.
+<p>
+  <span class="tech-badge">Python</span>
+  <span class="tech-badge">NumPy/SciPy</span>
+  <span class="tech-badge">JAX</span>
+</p>
+</div>
+<div>
+[Repository](https://github.com/mzallaghi4) · [PLACEHOLDER: Benchmarks]
+</div>
+</div>
+
+<div class="project-card">
+<div>
+### [PLACEHOLDER: Add Existing Portfolio Project]
+Migrate any relevant computational project from your previous Jekyll `_portfolio` folder here with a concise 2-sentence summary and repo link.
+<p>
+  <span class="tech-badge">Tool 1</span>
+  <span class="tech-badge">Tool 2</span>
+</p>
+</div>
+<div>
+[Repository](https://github.com/mzallaghi4)
+</div>
+</div>
+
+</div>

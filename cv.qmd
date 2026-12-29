@@ -1,0 +1,49 @@
+---
+title: "Curriculum Vitae"
+format:
+  html:
+    toc: true
+    other-links:
+      - text: Download PDF CV
+        icon: file-earmark-pdf
+        href: cv.pdf
+  typst:
+    output-file: cv.pdf
+    margin:
+      x: 1.5cm
+      y: 1.5cm
+    fontsize: 10pt
+    mainfont: "Inter"
+---
+
+**Mehdi Zallaghi**  
+PhD in Applied Mathematics · Optimization, Deep Learning & Quantitative Finance  
+Email: [mmzallaghi@gmail.com](mailto:mmzallaghi@gmail.com) · Web: [mzallaghi4.github.io](https://mzallaghi4.github.io/) · [GitHub](https://github.com/mzallaghi4) · [Google Scholar](https://scholar.google.com/citations?hl=en&user=xXjexJkAAAAJ&view_op=list_works&sortby=pubdate)
+
+## Education
+
+* **PhD in Applied Mathematics**, Tarbiat Modares University — *[PLACEHOLDER: Year]*
+  * Dissertation: *Optimization Methods for High-Dimensional Stochastic Control and Quantitative Finance*
+* **[PLACEHOLDER: MSc in Applied Mathematics]**, [University] — *[Year]*
+* **[PLACEHOLDER: BSc in Mathematics]**, [University] — *[Year]*
+
+## Research Interests
+
+Mathematical Optimization · Deep Learning · Physics-Informed Neural Networks (PINNs) · Quantitative Finance · Stochastic Control · High-Dimensional PDEs
+
+## Selected Publications
+
+*(See the [Publications](publications.qmd) page or [Google Scholar](https://scholar.google.com/citations?hl=en&user=xXjexJkAAAAJ&view_op=list_works&sortby=pubdate) for the complete list.)*
+
+* **Zallaghi, M.** (2026). *Deep Hedging Under Transaction Costs via Robust Stochastic Optimization*. Journal of Computational Finance.
+* **Zallaghi, M.**, & Coauthor, A. (2025). *Physics-Informed Neural Networks for High-Dimensional Free-Boundary PDEs in Option Pricing*. Applied Mathematics and Computation.
+
+## Technical Skills
+
+* **Languages:** Python, Julia, MATLAB, C++, R, SQL
+* **AI & Scientific Computing:** PyTorch, JAX, SciPy, NumPy, CVXPY, Gurobi
+* **Publishing & Tools:** Quarto, Typst, LaTeX, Git, Linux, Docker
+
+## Teaching & Academic Service
+
+* *[PLACEHOLDER: Add TA roles, peer-reviewing journals, and workshop organization.]*

@@ -1,0 +1,26 @@
+meta:
+  name: "Mehdi Zallaghi"
+  link: "https://mzallaghi4.github.io/"
+
+color:
+  palette:
+    slate: "#1e293b"
+    navy: "#0f2c59"
+    accent: "#2563eb"
+    light-bg: "#f8fafc"
+    muted: "#64748b"
+  primary: navy
+  secondary: slate
+  link: accent
+
+typography:
+  fonts:
+    - family: Inter
+      source: google
+    - family: JetBrains Mono
+      source: google
+  base: Inter
+  headings:
+    family: Inter
+    weight: 600
+  monospace: JetBrains Mono

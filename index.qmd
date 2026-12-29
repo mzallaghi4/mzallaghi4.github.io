@@ -1,0 +1,44 @@
+---
+title: "Mehdi Zallaghi"
+subtitle: "PhD in Applied Mathematics"
+image: assets/headshot.jpg
+about:
+  id: hero-heading
+  template: trestles
+  image-shape: round
+  image-width: 14em
+  links:
+    - icon: file-earmark-pdf
+      text: CV
+      href: cv.qmd
+    - icon: mortarboard-fill
+      text: Google Scholar
+      href: https://scholar.google.com/citations?hl=en&user=xXjexJkAAAAJ&view_op=list_works&sortby=pubdate
+    - icon: github
+      text: GitHub
+      href: https://github.com/mzallaghi4
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/mehdizallaghi/
+    - icon: journal-text
+      text: Blog
+      href: blog/index.qmd
+---
+
+:::{#hero-heading}
+I am **Mehdi Zallaghi**, a PhD in Applied Mathematics from Tarbiat Modares University. My work sits at the intersection of **mathematical optimization**, **deep learning**, and **quantitative finance**, focusing on scalable numerical algorithms, stochastic control, and data-driven modeling for complex dynamical and financial systems.
+
+Currently, I design computational frameworks that combine rigorous variational and stochastic analysis with modern machine learning architectures—bridging theoretical guarantees with real-world deployment.
+:::
+
+## Core Focus Areas
+
+* **Mathematical Optimization:** Convex/non-convex optimization, stochastic approximation, proximal methods, and large-scale numerical solvers.
+* **AI & Deep Learning:** Physics-informed neural networks (PINNs), neural operators, deep reinforcement learning, and uncertainty quantification.
+* **Quantitative Finance:** Optimal hedging, portfolio optimization under market frictions, derivative pricing via PDE/BSDE solvers, and risk modeling.
+
+## Selected Updates
+
+* **[2026]** Launched this Quarto-based academic site consolidating my publications, open-source projects, and technical blog.
+* **[2025]** [PLACEHOLDER: Add a recent paper, conference talk, or research milestone here.]
+* **[2024]** Completed my PhD in Applied Mathematics at Tarbiat Modares University.

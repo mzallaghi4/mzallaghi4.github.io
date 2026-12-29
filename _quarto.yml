@@ -1,0 +1,69 @@
+project:
+  type: website
+  output-dir: _site
+  pre-render: python3 scripts/bib_to_yml.py
+
+website:
+  title: "Mehdi Zallaghi"
+  description: "Academic website of Mehdi Zallaghi, PhD in Applied Mathematics. Research in Optimization, Deep Learning, and Quantitative Finance."
+  site-url: "https://mzallaghi4.github.io/"
+  repo-url: "https://github.com/mzallaghi4/mzallaghi4.github.io"
+  favicon: assets/headshot.jpg
+  page-navigation: false
+  back-to-top-navigation: true
+  
+  navbar:
+    pinned: true
+    background: primary
+    search: true
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "Blog"
+        href: blog/index.qmd
+      - text: "Publications"
+        href: publications.qmd
+      - text: "Projects"
+        href: projects.qmd
+      - text: "Teaching"
+        href: teaching.qmd
+      - text: "CV"
+        href: cv.qmd
+      - text: "Contact"
+        href: contact.qmd
+    right:
+      - icon: github
+        href: https://github.com/mzallaghi4
+        aria-label: "GitHub"
+      - icon: linkedin
+        href: "https://www.linkedin.com/in/mehdizallaghi/"
+        aria-label: "LinkedIn"
+      - icon: mortarboard-fill
+        href: "https://scholar.google.com/citations?hl=en&user=xXjexJkAAAAJ&view_op=list_works&sortby=pubdate"
+        aria-label: "Google Scholar"
+      - icon: envelope-fill
+        href: "mailto:mmzallaghi@gmail.com"
+        aria-label: "Email"
+
+  page-footer:
+    border: true
+    left: "© 2026 Mehdi Zallaghi"
+    center: "PhD in Applied Mathematics"
+    right:
+      - icon: github
+        href: https://github.com/mzallaghi4
+      - icon: mortarboard-fill
+        href: https://scholar.google.com/citations?hl=en&user=xXjexJkAAAAJ&view_op=list_works&sortby=pubdate
+      - icon: envelope-fill
+        href: mailto:mmzallaghi@gmail.com
+
+format:
+  html:
+    theme:
+      light: [cosmo, brand, theme.scss]
+      dark: [darkly, brand, theme.scss]
+    toc: false
+    max-width: 880px
+    anchor-sections: true
+    smooth-scroll: true
+    respect-user-color-scheme: true

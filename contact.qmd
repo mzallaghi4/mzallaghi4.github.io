@@ -1,0 +1,38 @@
+---
+title: "Contact"
+subtitle: "Feel free to reach out for research collaborations, quantitative roles, or academic inquiries."
+---
+
+<div class="contact-grid">
+
+<div>
+### Direct Links
+
+* **Email:** [mmzallaghi@gmail.com](mailto:mmzallaghi@gmail.com)
+* **GitHub:** [github.com/mzallaghi4](https://github.com/mzallaghi4)
+* **Google Scholar:** [Scholar Profile](https://scholar.google.com/citations?hl=en&user=xXjexJkAAAAJ&view_op=list_works&sortby=pubdate)
+* **LinkedIn:** [PLACEHOLDER: Add LinkedIn URL](https://www.linkedin.com/in/mehdizallaghi/)
+</div>
+
+<div>
+### Send a Message
+
+<form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input type="text" class="form-control" id="name" name="name" required>
+  </div>
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" class="form-control" id="email" name="email" required>
+  </div>
+  <div class="mb-3">
+    <label for="message" class="form-label">Message</label>
+    <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary">Send Message</button>
+</form>
+<small class="text-muted">Replace <code>YOUR_FORM_ID</code> with your free Formspree endpoint, or remove the form if you prefer direct email only.</small>
+</div>
+
+</div>
