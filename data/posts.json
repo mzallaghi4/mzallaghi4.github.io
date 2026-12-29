@@ -1,0 +1,10 @@
+[
+  {
+    "id": "stochastic-control-dl",
+    "title": "Stochastic Control Perspectives in Deep Learning",
+    "date": "December 2026",
+    "tag": "Deep Learning",
+    "excerpt": "Viewing deep neural network training and residual architectures as discrete-time optimal control problems.",
+    "content": "<p>Training a deep residual network can be framed as finding an optimal control sequence that minimizes a terminal loss functional.</p><h3>Hamilton-Jacobi-Bellman Equation</h3><p>In continuous time, the value function satisfies:</p><div class='math-block'>$$\\frac{\\partial V}{\\partial t} + \\min_{u} \\left\\{ \\mathcal{L}^u V + f(x, u) \\right\\} = 0$$</div>"
+  }
+]

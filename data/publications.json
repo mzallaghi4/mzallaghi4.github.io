@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Estimation of Petroleum Reservoirs Geomechanical Parameters using Machine Learning Method",
+    "authors": "Mehdi Zallaghi, et al.",
+    "venue": "Petroleum and Coal",
+    "year": "2021",
+    "category": "Deep Learning",
+    "doi": "https://doi.org/",
+    "pdf": "",
+    "bibtex": "@article{zallaghi2021estimation,\n  title={Estimation of Petroleum Reservoirs Geomechanical Parameters using Machine Learning Method},\n  author={Zallaghi, Mehdi},\n  journal={Petroleum and Coal},\n  year={2021}\n}"
+  },
+  {
+    "title": "An Overlapping Domain Decomposition Method for Optimal Control Problems",
+    "authors": "Mehdi Zallaghi",
+    "venue": "Tarbiat Modares University",
+    "year": "2020",
+    "category": "Optimization",
+    "doi": "",
+    "pdf": "",
+    "bibtex": "@article{zallaghi2020overlapping,\n  title={An Overlapping Domain Decomposition Method for Optimal Control Problems},\n  author={Zallaghi, Mehdi},\n  year={2020}\n}"
+  }
+]
