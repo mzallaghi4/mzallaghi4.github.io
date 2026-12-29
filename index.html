@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mehdi Zallaghi — Optimization, AI & Quantitative Finance</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Source Serif 4 (headings/scholarly) & Inter (UI/body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Source Serif 4', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        ink: '#0F172A',
+                        muted: '#475569',
+                        accent: '#1D4ED8',
+                        accentLight: '#EFF6FF',
+                        surface: '#FAFAFA',
+                        borderSubtle: '#E2E8F0',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #0F172A;
+        }
+        /* Active navigation link underline */
+        .nav-link {
+            position: relative;
+            transition: color 0.2s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -6px;
+            left: 0;
+            background-color: #1D4ED8;
+            transition: width 0.22s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link.active {
+            color: #1D4ED8;
+            font-weight: 600;
+        }
+        /* Page view fade transition */
+        .page-view {
+            display: none;
+            animation: fadeIn 0.28s ease forwards;
+        }
+        .page-view.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Styled math equation block */
+        .math-block {
+            font-family: 'Source Serif 4', Georgia, serif;
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-left: 3px solid #1D4ED8;
+        }
+        /* Print styles for CV */
+        @media print {
+            header, footer, .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #FFFFFF !important;
+                color: #0F172A !important;
+            }
+            .page-view {
+                display: none !important;
+            }
+            #page-cv {
+                display: block !important;
+            }
+            .cv-card {
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Sticky Top Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-borderSubtle no-print">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand -->
+                <a href="#home" class="font-serif text-xl font-bold text-ink tracking-tight hover:text-accent transition-colors">
+                    Mehdi Zallaghi
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-muted" aria-label="Main Navigation">
+                    <a href="#home" data-route="home" class="nav-link hover:text-ink">Home</a>
+                    <a href="#publications" data-route="publications" class="nav-link hover:text-ink">Publications</a>
+                    <a href="#teaching" data-route="teaching" class="nav-link hover:text-ink">Teaching</a>
+                    <a href="#blog" data-route="blog" class="nav-link hover:text-ink">Blog</a>
+                    <a href="#cv" data-route="cv" class="nav-link hover:text-ink">CV</a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-muted hover:bg-slate-100 hover:text-ink focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-borderSubtle px-4 pt-2 pb-4 space-y-1 text-sm font-medium text-muted">
+            <a href="#home" data-route="home" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-ink">Home</a>
+            <a href="#publications" data-route="publications" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-ink">Publications</a>
+            <a href="#teaching" data-route="teaching" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-ink">Teaching</a>
+            <a href="#blog" data-route="blog" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-ink">Blog</a>
+            <a href="#cv" data-route="cv" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-ink">CV</a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow">
+
+        <!-- ========================================================== -->
+        <!-- PAGE 1: HOME (#home)                                       -->
+        <!-- ========================================================== -->
+        <section id="page-home" class="page-view">
+            <!-- Hero Band -->
+            <div class="bg-white border-b border-borderSubtle">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-accentLight text-accent border border-blue-100 mb-6">
+                            <span>PhD in Applied Mathematics</span>
+                            <span class="text-blue-300">&middot;</span>
+                            <span>Tarbiat Modares University</span>
+                        </div>
+                        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-ink tracking-tight leading-tight">
+                            Mehdi Zallaghi
+                        </h1>
+                        <p class="mt-4 text-lg sm:text-xl font-medium text-accent">
+                            Optimization &middot; AI (Deep Learning) &middot; Quantitative Finance
+                        </p>
+                        <p class="mt-5 text-base sm:text-lg text-muted leading-relaxed">
+                            I am an applied mathematician working at the intersection of <strong class="font-semibold text-ink">mathematical optimization</strong>, <strong class="font-semibold text-ink">deep learning &amp; scientific AI</strong>, and <strong class="font-semibold text-ink">quantitative finance</strong>. My research bridges rigorous analytical methods—such as optimal control, domain decomposition, and stochastic modeling—with scalable data-driven algorithms for high-dimensional physical and financial systems.
+                        </p>
+
+                        <!-- Primary CTAs -->
+                        <div class="mt-8 flex flex-wrap items-center gap-3">
+                            <a href="#publications" class="inline-flex items-center px-5 py-2.5 rounded-lg bg-ink text-white text-sm font-medium shadow-sm hover:bg-slate-800 transition-colors">
+                                View Publications
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </a>
+                            <a href="#cv" class="inline-flex items-center px-5 py-2.5 rounded-lg bg-white text-ink border border-slate-300 text-sm font-medium hover:bg-slate-50 hover:border-slate-400 transition-colors">
+                                Curriculum Vitae
+                            </a>
+                        </div>
+
+                        <!-- Academic & Social Links -->
+                        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center gap-2.5">
+                            <a href="mailto:your.email@example.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-50 hover:bg-accentLight text-slate-700 hover:text-accent border border-borderSubtle text-xs font-medium transition-colors">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                Email
+                            </a>
+                            <a href="https://www.linkedin.com/in/mehdizallaghi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-50 hover:bg-accentLight text-slate-700 hover:text-accent border border-borderSubtle text-xs font-medium transition-colors">
+                                LinkedIn
+                            </a>
+                            <a href="https://orcid.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-50 hover:bg-accentLight text-slate-700 hover:text-accent border border-borderSubtle text-xs font-medium transition-colors">
+                                ORCID
+                            </a>
+                            <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-50 hover:bg-accentLight text-slate-700 hover:text-accent border border-borderSubtle text-xs font-medium transition-colors">
+                                Google Scholar
+                            </a>
+                            <a href="https://github.com/mzallaghi4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-50 hover:bg-accentLight text-slate-700 hover:text-accent border border-borderSubtle text-xs font-medium transition-colors">
+                                GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Research Pillars (3-Column Grid) -->
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="mb-10">
+                    <h2 class="font-serif text-3xl font-bold text-ink">Research Pillars</h2>
+                    <p class="mt-2 text-muted text-sm sm:text-base">Core methodological foundations driving my research and applied projects.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Pillar 1 -->
+                    <div class="bg-white p-6 rounded-xl border border-borderSubtle shadow-sm hover:border-blue-200 transition-colors">
+                        <div class="w-10 h-10 rounded-lg bg-accentLight text-accent flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-ink mb-2">Mathematical Optimization</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Nonlinear and stochastic optimal control, overlapping domain decomposition for PDE-constrained problems, and convex/non-convex large-scale optimization.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="bg-white p-6 rounded-xl border border-borderSubtle shadow-sm hover:border-blue-200 transition-colors">
+                        <div class="w-10 h-10 rounded-lg bg-accentLight text-accent flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-ink mb-2">AI &amp; Deep Learning</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Scientific machine learning (SciML), physics-informed neural surrogates, reinforcement learning for control, and computer vision / image processing.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="bg-white p-6 rounded-xl border border-borderSubtle shadow-sm hover:border-blue-200 transition-colors">
+                        <div class="w-10 h-10 rounded-lg bg-accentLight text-accent flex items-center justify-center mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-ink mb-2">Quantitative Finance</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Stochastic modeling, quantitative technical and commercial risk analysis, algorithmic pricing, and dynamic portfolio optimization under uncertainty.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selected Recent Highlights -->
+            <div class="bg-white border-t border-borderSubtle py-16">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+                        <div>
+                            <h2 class="font-serif text-3xl font-bold text-ink">Selected Highlights</h2>
+                            <p class="mt-1 text-sm text-muted">Recent research outputs and scholarly notes.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <a href="#publications" class="group block p-6 rounded-xl bg-surface border border-borderSubtle hover:border-blue-300 hover:bg-white transition-all">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-accent">Publication &middot; 2020</span>
+                            <h3 class="font-serif text-lg font-semibold text-ink mt-1.5 group-hover:text-accent transition-colors">
+                                An Overlapping Domain Decomposition Method for Optimal Control Problems
+                            </h3>
+                            <p class="mt-2 text-sm text-muted">
+                                Explores parallelizable Schwarz-type decomposition strategies to accelerate PDE-constrained optimal control solvers.
+                            </p>
+                            <span class="inline-flex items-center mt-4 text-xs font-semibold text-accent">
+                                Browse all publications &rarr;
+                            </span>
+                        </a>
+
+                        <a href="#blog" class="group block p-6 rounded-xl bg-surface border border-borderSubtle hover:border-blue-300 hover:bg-white transition-all">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-accent">Research Note &middot; Blog</span>
+                            <h3 class="font-serif text-lg font-semibold text-ink mt-1.5 group-hover:text-accent transition-colors">
+                                Stochastic Optimal Control in Portfolio Optimization
+                            </h3>
+                            <p class="mt-2 text-sm text-muted">
+                                Connecting Hamilton-Jacobi-Bellman equations with modern deep reinforcement learning for dynamic asset allocation.
+                            </p>
+                            <span class="inline-flex items-center mt-4 text-xs font-semibold text-accent">
+                                Read research notes &rarr;
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- PAGE 2: PUBLICATIONS (#publications)                       -->
+        <!-- ========================================================== -->
+        <section id="page-publications" class="page-view">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+                <div class="mb-8">
+                    <h1 class="font-serif text-4xl font-bold text-ink">Publications &amp; Outputs</h1>
+                    <p class="mt-2 text-muted text-base max-w-2xl">
+                        Peer-reviewed journal articles, applied mathematics research, and Figshare lecture notes spanning optimization, machine learning, and energy systems.
+                    </p>
+                </div>
+
+                <!-- Interactive Filter Pills -->
+                <div id="pub-filters" class="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter publications">
+                    <button data-filter="all" class="pub-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-colors bg-ink text-white border border-ink">
+                        All (8)
+                    </button>
+                    <button data-filter="optimization" class="pub-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-colors bg-white text-muted border border-slate-300 hover:border-accent hover:text-accent">
+                        Optimization &amp; Control
+                    </button>
+                    <button data-filter="ai" class="pub-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-colors bg-white text-muted border border-slate-300 hover:border-accent hover:text-accent">
+                        AI &amp; Deep Learning
+                    </button>
+                    <button data-filter="energy" class="pub-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-colors bg-white text-muted border border-slate-300 hover:border-accent hover:text-accent">
+                        Applied Math &amp; Energy
+                    </button>
+                </div>
+
+                <!-- Publications Container (rendered dynamically by JS for clean BibTeX toggles) -->
+                <div id="publications-list" class="space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- PAGE 3: TEACHING (#teaching)                               -->
+        <!-- ========================================================== -->
+        <section id="page-teaching" class="page-view">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+                <div class="mb-10">
+                    <h1 class="font-serif text-4xl font-bold text-ink">Teaching &amp; Course Materials</h1>
+                    <p class="mt-2 text-muted text-base max-w-2xl">
+                        Lectures, workshops, and computational labs designed for graduate students, researchers, and quantitative practitioners.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Course 1 -->
+                    <article class="bg-white p-6 rounded-xl border border-borderSubtle shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-accentLight text-accent">Lecture Notes &amp; Code Labs</span>
+                                <span class="text-xs font-medium text-muted">Python</span>
+                            </div>
+                            <h2 class="font-serif text-xl font-bold text-ink">Numerical Analysis with Python</h2>
+                            <p class="mt-2 text-sm text-muted leading-relaxed">
+                                Hands-on introduction to numerical linear algebra, root finding, interpolation, ODE/PDE finite differences, and error analysis implemented in NumPy and SciPy.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3 text-xs font-semibold">
+                            <a href="#publications" class="text-accent hover:underline">Figshare Notes &rarr;</a>
+                            <span class="text-slate-300">|</span>
+                            <a href="https://github.com/mzallaghi4" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-ink">GitHub Labs</a>
+                        </div>
+                    </article>
+
+                    <!-- Course 2 -->
+                    <article class="bg-white p-6 rounded-xl border border-borderSubtle shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-accentLight text-accent">Graduate Seminar</span>
+                                <span class="text-xs font-medium text-muted">Risk &amp; Finance</span>
+                            </div>
+                            <h2 class="font-serif text-xl font-bold text-ink">Quantitative Analysis of Technical and Commercial Risks</h2>
+                            <p class="mt-2 text-sm text-muted leading-relaxed">
+                                Probabilistic modeling, Monte Carlo simulation, value-at-risk (VaR), sensitivity analysis, and decision-making under market and subsurface uncertainty.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3 text-xs font-semibold">
+                            <a href="#publications" class="text-accent hover:underline">Syllabus &amp; Slides &rarr;</a>
+                        </div>
+                    </article>
+
+                    <!-- Course 3 -->
+                    <article class="bg-white p-6 rounded-xl border border-borderSubtle shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-accentLight text-accent">Core Module</span>
+                                <span class="text-xs font-medium text-muted">Optimization</span>
+                            </div>
+                            <h2 class="font-serif text-xl font-bold text-ink">Optimization &amp; Optimal Control for Applied Sciences</h2>
+                            <p class="mt-2 text-sm text-muted leading-relaxed">
+                                Convex optimization, KKT conditions, Pontryagin's Maximum Principle, adjoint-state methods, and numerical PDE-constrained optimal control.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3 text-xs font-semibold">
+                            <a href="#blog" class="text-accent hover:underline">Related Notes &rarr;</a>
+                        </div>
+                    </article>
+
+                    <!-- Course 4 -->
+                    <article class="bg-white p-6 rounded-xl border border-borderSubtle shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-accentLight text-accent">Applied Workshop</span>
+                                <span class="text-xs font-medium text-muted">Energy Systems</span>
+                            </div>
+                            <h2 class="font-serif text-xl font-bold text-ink">Petroleum Economics &amp; Energy Systems Management</h2>
+                            <p class="mt-2 text-sm text-muted leading-relaxed">
+                                Upstream asset valuation, fiscal regimes, discounted cash flow modeling, capital budgeting, and techno-economic evaluation of energy transition projects.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3 text-xs font-semibold">
+                            <a href="#publications" class="text-accent hover:underline">Course Materials &rarr;</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- PAGE 4: BLOG (#blog)                                       -->
+        <!-- ========================================================== -->
+        <section id="page-blog" class="page-view">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+                <!-- Blog Index View -->
+                <div id="blog-index">
+                    <div class="mb-10">
+                        <h1 class="font-serif text-4xl font-bold text-ink">Research Notes &amp; Blog</h1>
+                        <p class="mt-2 text-muted text-base">
+                            Short technical essays bridging numerical analysis, deep learning, and quantitative finance.
+                        </p>
+                    </div>
+                    <div id="blog-list" class="space-y-6"></div>
+                </div>
+
+                <!-- Blog Post Reader View -->
+                <div id="blog-reader" class="hidden">
+                    <button id="back-to-blog" class="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline mb-6">
+                        &larr; Back to all notes
+                    </button>
+                    <article id="blog-reader-content" class="bg-white p-6 sm:p-10 rounded-xl border border-borderSubtle shadow-sm"></article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- PAGE 5: CV (#cv)                                           -->
+        <!-- ========================================================== -->
+        <section id="page-cv" class="page-view">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 no-print">
+                    <div>
+                        <h1 class="font-serif text-4xl font-bold text-ink">Curriculum Vitae</h1>
+                        <p class="mt-1 text-muted text-sm">Academic background, research appointments, and technical stack.</p>
+                    </div>
+                    <button onclick="window.print()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-ink text-white text-sm font-medium shadow-sm hover:bg-slate-800 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        Print / Save PDF
+                    </button>
+                </div>
+
+                <!-- Print-Friendly CV Sheet -->
+                <div class="cv-card bg-white p-6 sm:p-10 rounded-xl border border-borderSubtle shadow-sm space-y-10">
+                    <!-- CV Header -->
+                    <div class="border-b border-slate-200 pb-6">
+                        <h2 class="font-serif text-3xl font-bold text-ink">Mehdi Zallaghi</h2>
+                        <p class="text-base font-medium text-accent mt-1">PhD in Applied Mathematics &middot; Optimization, AI (Deep Learning), Quantitative Finance</p>
+                        <p class="text-xs text-muted mt-2">
+                            Email: your.email@example.com &middot; GitHub: mzallaghi4.github.io &middot; LinkedIn: linkedin.com/in/mehdizallaghi
+                        </p>
+                    </div>
+
+                    <!-- Education -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-widest text-accent mb-4">Education</h3>
+                        <div class="space-y-4">
+                            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                                <div>
+                                    <h4 class="font-semibold text-ink text-base">PhD in Applied Mathematics</h4>
+                                    <p class="text-sm text-muted">Tarbiat Modares University — Faculty of Mathematical Sciences</p>
+                                </div>
+                                <span class="text-xs font-medium text-muted sm:text-right">Focus: Optimal Control &amp; PDEs</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                                <div>
+                                    <h4 class="font-semibold text-ink text-base">MSc in Energy Economics and Management</h4>
+                                    <p class="text-sm text-muted">Petroleum University of Technology</p>
+                                </div>
+                                <span class="text-xs font-medium text-muted sm:text-right">2022–2024</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                                <div>
+                                    <h4 class="font-semibold text-ink text-base">Qualification in Project Management in Petroleum Industry</h4>
+                                    <p class="text-sm text-muted">Academy of Petroleum Industry (ACPI)</p>
+                                </div>
+                                <span class="text-xs font-medium text-muted sm:text-right">2021</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                                <div>
+                                    <h4 class="font-semibold text-ink text-base">MSc in Applied Mathematics</h4>
+                                    <p class="text-sm text-muted">Tarbiat Modares University</p>
+                                </div>
+                                <span class="text-xs font-medium text-muted sm:text-right">2017–2020</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Research Experience -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-widest text-accent mb-4">Research Experience</h3>
+                        <div class="space-y-5">
+                            <div>
+                                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                                    <h4 class="font-semibold text-ink text-base">Research Director</h4>
+                                    <span class="text-xs font-medium text-muted">2019–Present</span>
+                                </div>
+                                <p class="text-sm font-medium text-accent">Academy of Petroleum Industry</p>
+                                <p class="text-sm text-muted mt-1 leading-relaxed">
+                                    Leading quantitative research on technical and commercial risk analysis, petroleum economics, and optimization frameworks for upstream energy projects.
+                                </p>
+                            </div>
+                            <div>
+                                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                                    <h4 class="font-semibold text-ink text-base">Researcher</h4>
+                                    <span class="text-xs font-medium text-muted">2014–2022</span>
+                                </div>
+                                <p class="text-sm font-medium text-accent">Petroleum University of Technology Research Center</p>
+                                <p class="text-sm text-muted mt-1 leading-relaxed">
+                                    Developed numerical models and machine learning pipelines for geomechanical parameter estimation, enhanced oil recovery, fractured reservoirs, and geological CO<sub>2</sub> storage.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technical Skills & Stack -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-widest text-accent mb-4">Technical Skills &amp; Stack</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-muted">
+                            <div>
+                                <strong class="text-ink font-semibold block mb-1">Languages &amp; Scientific Computing</strong>
+                                Python, MATLAB, C++, Git, LaTeX
+                            </div>
+                            <div>
+                                <strong class="text-ink font-semibold block mb-1">AI &amp; Deep Learning</strong>
+                                PyTorch / TensorFlow concepts, Neural Surrogates (SciML), RL for Control, Computer Vision
+                            </div>
+                            <div>
+                                <strong class="text-ink font-semibold block mb-1">Mathematics &amp; Optimization</strong>
+                                Numerical PDEs, Domain Decomposition, Nonlinear &amp; Stochastic Optimal Control, Convex Optimization
+                            </div>
+                            <div>
+                                <strong class="text-ink font-semibold block mb-1">Quantitative Finance &amp; Simulation</strong>
+                                Stochastic Modeling, Risk Analysis (VaR/Monte Carlo), Portfolio Optimization, OpenFOAM
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Selected Target Collaborations -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-widest text-accent mb-3">Selected Target Collaborations</h3>
+                        <ul class="list-disc list-inside text-sm text-muted space-y-1.5">
+                            <li>Scientific Machine Learning (SciML) &amp; Physics-Informed AI groups pairing PDE solvers with neural operators.</li>
+                            <li>Quantitative Finance &amp; Stochastic Optimization teams working on algorithmic pricing, risk, and dynamic control.</li>
+                            <li>Optimal Control &amp; Reinforcement Learning labs bridging mathematical control theory with data-driven algorithms.</li>
+                            <li>Energy Systems &amp; Techno-Economic Modeling groups integrating physics-based simulation with market optimization.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="bg-white border-t border-borderSubtle no-print">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+            <p>&copy; 2026 Mehdi Zallaghi &middot; Ready for GitHub Pages.</p>
+            <nav class="flex flex-wrap items-center justify-center gap-5 font-medium">
+                <a href="#home" class="hover:text-ink transition-colors">Home</a>
+                <a href="#publications" class="hover:text-ink transition-colors">Publications</a>
+                <a href="#teaching" class="hover:text-ink transition-colors">Teaching</a>
+                <a href="#blog" class="hover:text-ink transition-colors">Blog</a>
+                <a href="#cv" class="hover:text-ink transition-colors">CV</a>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- Modular Client-Side JavaScript (Router, Publications, Blog Reader) -->
+    <script>
+        /* ==============================================================
+           1. DATA: Publications & Blog Posts
+           ============================================================== */
+        const PUBLICATIONS = [
+            {
+                id: 'pub-ddm-2020',
+                year: '2020',
+                title: 'An Overlapping Domain Decomposition Method for Optimal Control Problems',
+                venue: 'Applied Mathematics & Numerical Optimization',
+                categories: ['optimization', 'energy'],
+                tags: ['Domain Decomposition', 'Optimal Control', 'PDEs'],
+                bibtex: `@article{zallaghi2020overlapping,\n  title={An Overlapping Domain Decomposition Method for Optimal Control Problems},\n  author={Zallaghi, Mehdi},\n  year={2020}\n}`
+            },
+            {
+                id: 'pub-ml-2021',
+                year: '2021',
+                title: 'Estimation of Petroleum Reservoirs Geomechanical Parameters using Machine Learning Method',
+                venue: 'Petroleum and Coal',
+                categories: ['ai', 'energy'],
+                tags: ['Machine Learning', 'Geomechanics', 'Regression'],
+                bibtex: `@article{zallaghi2021geomechanical,\n  title={Estimation of Petroleum Reservoirs Geomechanical Parameters using Machine Learning Method},\n  author={Zallaghi, Mehdi and others},\n  journal={Petroleum and Coal},\n  year={2021}\n}`
+            },
+            {
+                id: 'pub-fuel-2021',
+                year: '2021',
+                title: 'Experimental and modeling study of enhanced oil recovery from carbonate reservoirs with smart water and surfactant injection',
+                venue: 'Fuel',
+                categories: ['energy', 'optimization'],
+                tags: ['Modeling', 'EOR', 'Carbonate Reservoirs'],
+                bibtex: `@article{zallaghi2021smartwater,\n  title={Experimental and modeling study of enhanced oil recovery from carbonate reservoirs with smart water and surfactant injection},\n  author={Zallaghi, Mehdi and others},\n  journal={Fuel},\n  year={2021}\n}`
+            },
+            {
+                id: 'pub-energies-2021',
+                year: '2021',
+                title: 'Performance Quantification of Enhanced Oil Recovery Methods in Fractured Reservoirs',
+                venue: 'Energies',
+                categories: ['energy', 'optimization'],
+                tags: ['Performance Quantification', 'Fractured Reservoirs'],
+                bibtex: `@article{zallaghi2021fractured,\n  title={Performance Quantification of Enhanced Oil Recovery Methods in Fractured Reservoirs},\n  author={Zallaghi, Mehdi and others},\n  journal={Energies},\n  year={2021}\n}`
+            },
+            {
+                id: 'pub-hydrate-2019',
+                year: '2019',
+                title: 'Study of effective parameters for enhancement of methane gas production from natural gas hydrate reservoirs',
+                venue: 'Green Energy & Environment',
+                categories: ['energy'],
+                tags: ['Gas Hydrates', 'Parameter Sensitivity'],
+                bibtex: `@article{zallaghi2019hydrate,\n  title={Study of effective parameters for enhancement of methane gas production from natural gas hydrate reservoirs},\n  author={Zallaghi, Mehdi and others},\n  journal={Green Energy \\& Environment},\n  year={2019}\n}`
+            },
+            {
+                id: 'pub-co2-2018',
+                year: '2018',
+                title: 'Experimental evaluation of carbonated waterflooding: A practical process for enhanced oil recovery and geological CO2 storage',
+                venue: 'Greenhouse Gases: Science and Technology',
+                categories: ['energy'],
+                tags: ['CO2 Storage', 'Multiphase Flow'],
+                bibtex: `@article{zallaghi2018carbonated,\n  title={Experimental evaluation of carbonated waterflooding: A practical process for enhanced oil recovery and geological CO2 storage},\n  author={Zallaghi, Mehdi and others},\n  journal={Greenhouse Gases: Science and Technology},\n  year={2018}\n}`
+            },
+            {
+                id: 'pub-nano-2018',
+                year: '2018',
+                title: 'Improving the microscopic sweep efficiency of water flooding using silica nanoparticles',
+                venue: 'Journal of Petroleum Exploration and Production Technology',
+                categories: ['energy'],
+                tags: ['Silica Nanoparticles', 'Porous Media'],
+                bibtex: `@article{zallaghi2018silica,\n  title={Improving the microscopic sweep efficiency of water flooding using silica nanoparticles},\n  author={Zallaghi, Mehdi and others},\n  journal={Journal of Petroleum Exploration and Production Technology},\n  year={2018}\n}`
+            },
+            {
+                id: 'pub-figshare-2025',
+                year: '2022–2025',
+                title: 'Figshare Lecture Notes & Preprints: Numerical Analysis with Python; Quantitative Analysis of Technical and Commercial Risks; Upstream Oil & Gas Development; Petroleum Economics',
+                venue: 'Figshare Open Repository',
+                categories: ['optimization', 'ai', 'energy'],
+                tags: ['Python', 'Quantitative Risk', 'Economics'],
+                bibtex: `@misc{zallaghi2025figshare,\n  title={Numerical Analysis with Python and Quantitative Risk Analysis Lecture Notes},\n  author={Zallaghi, Mehdi},\n  howpublished={Figshare},\n  year={2022--2025}\n}`
+            }
+        ];
+
+        const BLOG_POSTS = [
+            {
+                id: 'ddm-neural-operators',
+                date: 'November 2026',
+                readTime: '6 min read',
+                category: 'Optimization & SciML',
+                title: 'From PDE Domain Decomposition to Physics-Informed Neural Operators',
+                excerpt: 'How classical Schwarz alternating methods inspire scalable, multi-domain neural surrogates for large-scale optimal control problems.',
+                content: `
+                    <p class="mb-4 text-muted leading-relaxed">Solving PDE-constrained optimal control problems over complex geometries quickly runs into memory and runtime bottlenecks. Classical overlapping domain decomposition (DDM) addresses this by partitioning the global domain &Omega; into smaller subdomains &Omega;<sub>i</sub> that communicate solely along artificial interfaces.</p>
+                    <div class="math-block p-4 rounded-lg my-6 text-center text-ink text-base">
+                        min<sub>u</sub> &nbsp; J(y, u) = &frac12; ||y &minus; y<sub>d</sub>||<sup>2</sup><sub>L<sup>2</sup>(&Omega;)</sub> + &frac12; &alpha; ||u||<sup>2</sup><sub>L<sup>2</sup>(&Omega;)</sub> &nbsp;&nbsp; s.t. &nbsp; &Lscr;y = u
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-ink mt-6 mb-2">Bridging DDM with Deep Learning</h3>
+                    <p class="mb-4 text-muted leading-relaxed">When we replace the local subdomain PDE solve with a trained neural operator (such as a Fourier Neural Operator or physics-informed neural network), each Schwarz iteration becomes a fast forward pass. The global convergence guarantees of classical relaxation help stabilize the coupled neural surrogates.</p>
+                    <p class="text-muted leading-relaxed">This hybrid architecture offers the best of both worlds: the parallel efficiency and data-driven speed of deep learning alongside the mathematical rigor of classical numerical analysis.</p>
+                `
+            },
+            {
+                id: 'stochastic-control-portfolio',
+                date: 'September 2026',
+                readTime: '7 min read',
+                category: 'Quantitative Finance',
+                title: 'Stochastic Optimal Control in Portfolio Optimization',
+                excerpt: 'Connecting Merton’s continuous-time portfolio problem and Hamilton-Jacobi-Bellman equations with modern reinforcement learning.',
+                content: `
+                    <p class="mb-4 text-muted leading-relaxed">Classical mean-variance optimization is inherently static, yet real-world institutional portfolios operate in continuous time under transaction costs, regime shifts, and stochastic volatility. Stochastic optimal control provides the exact mathematical language for dynamic asset allocation.</p>
+                    <div class="math-block p-4 rounded-lg my-6 text-center text-ink text-base">
+                        &part;V/&part;t + sup<sub>&pi;</sub> { &Lscr;<sup>&pi;</sup>V(t, x) } = 0
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-ink mt-6 mb-2">From HJB Equations to Deep RL</h3>
+                    <p class="mb-4 text-muted leading-relaxed">In low dimensions, finite-difference schemes solve the Hamilton-Jacobi-Bellman (HJB) equation directly. However, when the number of correlated assets grows beyond a handful, the curse of dimensionality makes grid-based solvers intractable.</p>
+                    <p class="text-muted leading-relaxed">By parameterizing the optimal control policy &pi;<sub>&theta;</sub>(t, x) with a neural network and training via stochastic gradient descent on simulated trajectories, we bridge classical quantitative finance with modern deep reinforcement learning.</p>
+                `
+            },
+            {
+                id: 'numerical-stability-optimizers',
+                date: 'July 2026',
+                readTime: '5 min read',
+                category: 'AI & Deep Learning',
+                title: 'Numerical Stability in Deep Learning Optimizers',
+                excerpt: 'Viewing stochastic gradient descent and adaptive optimizers through the lens of ODE discretization and stiffness.',
+                content: `
+                    <p class="mb-4 text-muted leading-relaxed">Training deep neural networks is fundamentally a large-scale non-convex optimization problem. When we examine gradient descent with momentum as a discrete approximation to a continuous-time second-order ODE, familiar concepts from numerical analysis immediately appear.</p>
+                    <div class="math-block p-4 rounded-lg my-6 text-center text-ink text-base">
+                        x<sub>k+1</sub> = x<sub>k</sub> &minus; &eta;<sub>k</sub> &nabla;f(x<sub>k</sub>) &nbsp;&nbsp; &harr; &nbsp;&nbsp; dx/dt = &minus;&nabla;f(x)
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-ink mt-6 mb-2">Conditioning and Adaptive Step Sizes</h3>
+                    <p class="mb-4 text-muted leading-relaxed">Ill-conditioned loss landscapes act like stiff differential equations. Adaptive optimizers such as Adam effectively precondition the gradient using running estimates of the first and second moments, enabling larger stable step sizes without divergence.</p>
+                    <p class="text-muted leading-relaxed">Understanding these classical stability bounds helps practitioners select learning-rate schedules, gradient clipping thresholds, and initialization schemes with much greater intuition.</p>
+                `
+            }
+        ];
+
+        /* ==============================================================
+           2. ROUTER: Hash-based Multi-Page Navigation
+           ============================================================== */
+        const VALID_ROUTES = ['home', 'publications', 'teaching', 'blog', 'cv'];
+
+        function navigateTo(route) {
+            const target = VALID_ROUTES.includes(route) ? route : 'home';
+
+            // Toggle page visibility
+            document.querySelectorAll('.page-view').forEach(section => {
+                section.classList.remove('active');
+            });
+            const activeSection = document.getElementById(`page-${target}`);
+            if (activeSection) {
+                activeSection.classList.add('active');
+            }
+
+            // Update desktop & mobile nav highlights
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.toggle('active', link.getAttribute('data-route') === target);
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                const isActive = link.getAttribute('data-route') === target;
+                link.classList.toggle('text-accent', isActive);
+                link.classList.toggle('bg-accentLight', isActive);
+            });
+
+            // Close mobile menu on navigation
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu) mobileMenu.classList.add('hidden');
+
+            // Reset blog reader when navigating to blog
+            if (target === 'blog') {
+                document.getElementById('blog-index').classList.remove('hidden');
+                document.getElementById('blog-reader').classList.add('hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleHashChange() {
+            const hash = window.location.hash.replace('#', '').trim().toLowerCase();
+            navigateTo(hash || 'home');
+        }
+
+        /* ==============================================================
+           3. PUBLICATIONS: Rendering & Filtering + BibTeX Toggle
+           ============================================================== */
+        function renderPublications(filter = 'all') {
+            const container = document.getElementById('publications-list');
+            if (!container) return;
+
+            const filtered = filter === 'all'
+                ? PUBLICATIONS
+                : PUBLICATIONS.filter(p => p.categories.includes(filter));
+
+            container.innerHTML = filtered.map(pub => `
+                <article class="bg-white p-6 rounded-xl border border-borderSubtle shadow-sm hover:border-blue-200 transition-colors">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-accentLight text-accent">${pub.year}</span>
+                        ${pub.tags.map(tag => `<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-muted">${tag}</span>`).join('')}
+                    </div>
+                    <h2 class="font-serif text-xl font-semibold text-ink leading-snug">${pub.title}</h2>
+                    <p class="text-sm text-muted italic mt-1">${pub.venue}</p>
+                    <div class="mt-4 flex flex-wrap items-center gap-2">
+                        <button onclick="toggleBibtex('${pub.id}')" class="px-3 py-1 rounded-md text-xs font-medium bg-slate-50 hover:bg-slate-100 text-ink border border-borderSubtle transition-colors">
+                            BibTeX
+                        </button>
+                        <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-md text-xs font-medium bg-slate-50 hover:bg-accentLight text-muted hover:text-accent border border-borderSubtle transition-colors">
+                            DOI / Link
+                        </a>
+                        <a href="https://figshare.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-md text-xs font-medium bg-slate-50 hover:bg-accentLight text-muted hover:text-accent border border-borderSubtle transition-colors">
+                            PDF
+                        </a>
+                    </div>
+                    <pre id="bib-${pub.id}" class="hidden mt-3 p-3.5 rounded-lg bg-slate-50 border border-borderSubtle text-xs text-slate-700 overflow-x-auto font-mono leading-relaxed">${pub.bibtex}</pre>
+                </article>
+            `).join('');
+        }
+
+        function toggleBibtex(id) {
+            const el = document.getElementById(`bib-${id}`);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        /* ==============================================================
+           4. BLOG: Index & In-Page Reader
+           ============================================================== */
+        function renderBlogList() {
+            const container = document.getElementById('blog-list');
+            if (!container) return;
+
+            container.innerHTML = BLOG_POSTS.map(post => `
+                <article class="bg-white p-6 rounded-xl border border-borderSubtle shadow-sm hover:border-blue-300 transition-all cursor-pointer" onclick="openBlogPost('${post.id}')">
+                    <div class="flex flex-wrap items-center gap-2 text-xs text-muted mb-2">
+                        <span class="font-semibold text-accent">${post.category}</span>
+                        <span>&middot;</span>
+                        <span>${post.date}</span>
+                        <span>&middot;</span>
+                        <span>${post.readTime}</span>
+                    </div>
+                    <h2 class="font-serif text-2xl font-bold text-ink hover:text-accent transition-colors">${post.title}</h2>
+                    <p class="mt-2 text-sm text-muted leading-relaxed">${post.excerpt}</p>
+                    <span class="inline-flex items-center mt-4 text-xs font-semibold text-accent">Read full note &rarr;</span>
+                </article>
+            `).join('');
+        }
+
+        function openBlogPost(id) {
+            const post = BLOG_POSTS.find(p => p.id === id);
+            if (!post) return;
+
+            const contentEl = document.getElementById('blog-reader-content');
+            contentEl.innerHTML = `
+                <div class="flex flex-wrap items-center gap-2 text-xs text-muted mb-3">
+                    <span class="font-semibold text-accent">${post.category}</span>
+                    <span>&middot;</span>
+                    <span>${post.date}</span>
+                    <span>&middot;</span>
+                    <span>${post.readTime}</span>
+                </div>
+                <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ink leading-tight mb-6">${post.title}</h1>
+                <div class="prose max-w-none">${post.content}</div>
+            `;
+
+            document.getElementById('blog-index').classList.add('hidden');
+            document.getElementById('blog-reader').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ==============================================================
+           5. INITIALIZATION
+           ============================================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPublications('all');
+            renderBlogList();
+
+            // Publication filter buttons
+            const filterBtns = document.querySelectorAll('.pub-filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter');
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-ink', 'text-white', 'border-ink');
+                        b.classList.add('bg-white', 'text-muted', 'border-slate-300');
+                    });
+                    btn.classList.remove('bg-white', 'text-muted', 'border-slate-300');
+                    btn.classList.add('bg-ink', 'text-white', 'border-ink');
+                    renderPublications(filter);
+                });
+            });
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // Blog back button
+            const backBtn = document.getElementById('back-to-blog');
+            if (backBtn) {
+                backBtn.addEventListener('click', () => {
+                    document.getElementById('blog-reader').classList.add('hidden');
+                    document.getElementById('blog-index').classList.remove('hidden');
+                });
+            }
+
+            // Hash routing listener & initial route
+            window.addEventListener('hashchange', handleHashChange);
+            handleHashChange();
+        });
+    </script>
+</body>
+</html>
